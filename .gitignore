@@ -1,0 +1,7 @@
+**/node_modules/
+**/target/
+**/dist/
+**/.pnpm-store/
+.env
+.env.*
+!.env.example

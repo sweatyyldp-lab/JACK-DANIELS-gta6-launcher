@@ -1,0 +1,56 @@
+[package]
+name = "jackdaniels"
+description = "Command-line front end: inspect, census, convert, run."
+version = "0.9.2"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "jackdaniels"
+path = "src/main.rs"
+
+[dependencies]
+jackdaniels-core.workspace = true
+jackdaniels-pe.workspace = true
+jackdaniels-loader.workspace = true
+jackdaniels-hle.workspace = true
+jackdaniels-shader = { workspace = true, features = ["host"] }
+jackdaniels-game.workspace = true
+# Only for the diagnostics build's counting allocator (`main.rs` `HEAP`).
+jackdaniels-gpu.workspace = true
+mimalloc.workspace = true
+anyhow.workspace = true
+blake3.workspace = true
+memchr.workspace = true
+clap.workspace = true
+walkdir.workspace = true
+jackdaniels-tracy.workspace = true
+jackdaniels-ultrawide.workspace = true
+tracing.workspace = true
+
+[features]
+replay = ["jackdaniels-gpu/replay"]
+# Debug-level logs and the debugging switches (frame capture, stack dumps,
+# the host debug layer, scripted keys). Off in a plain release build.
+diagnostics = [
+    "jackdaniels-core/diagnostics",
+    "jackdaniels-gpu/diagnostics",
+    "jackdaniels-hle/diagnostics",
+    "jackdaniels-loader/diagnostics",
+    "jackdaniels-shader/diagnostics",
+]
+# A Tracy profiler client (`jackdaniels-tracy`): zones, frame marks, plots and
+# thread names for `tracy-profiler` or `tracy-capture` to read. Off in the
+# release and diag builds.
+tracy = ["jackdaniels-tracy/tracy"]
+# NVIDIA's Aftermath on Windows (`jackdaniels-gpu` `aftermath.rs`, `JACKDANIELS_AFTERMATH`): built only
+# when asked for (`--features aftermath`).
+aftermath = ["jackdaniels-hle/aftermath"]
+# Periodically flush LLVM PGO counters during -Cprofile-generate training runs
+# (JACKDANIELS exits via TerminateProcess so atexit handlers do not run).
+pgo-flush = []
+
+[lints]
+workspace = true

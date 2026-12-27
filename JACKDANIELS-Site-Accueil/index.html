@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#201a35">
+  <title>JACK'DANIELS Launcher 2.0</title>
+  <link rel="icon" href="assets/bottle.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="brand" href="#accueil"><img src="assets/bottle.svg" alt=""><span>JACK'DANIELS<br><b>LAUNCHER</b></span></a>
+      <span class="version">2.0</span>
+      <div class="nav-links" id="nav-links">
+        <a href="#accueil" class="active">Accueil</a>
+        <a href="#fonctionnalites">Fonctionnalités</a>
+        <a href="#sauvegardes">Sauvegardes</a>
+        <a href="#apercu">Aperçu</a>
+        <a href="#telecharger">Télécharger</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-actions">
+        <button class="plain" id="login">Connexion</button>
+        <button class="primary" id="signup">Créer un compte</button>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-copy panel">
+        <h1>JACK'DANIELS Launcher 2.0</h1>
+        <p>Lance le jeu en un clic, ajuste tes graphismes et retrouve tes sauvegardes.</p>
+        <div class="hero-actions">
+          <a class="primary" href="downloads/JACKDANIELS-Launcher.exe" download><span aria-hidden="true">↓</span> Télécharger le launcher</a>
+          <button class="secondary" id="hero-signup">Créer un compte</button>
+        </div>
+        <div class="facts">
+          <div><strong>Windows</strong><small>version PC</small></div>
+          <div><strong>GPU</strong><small>détection automatique</small></div>
+          <div><strong>Composants</strong><small>installation depuis le launcher</small></div>
+          <div><strong>1 clic</strong><small>pour lancer le jeu</small></div>
+        </div>
+        <small class="muted">Windows 10 / 11 · 64 bits</small>
+      </div>
+      <a class="hero-art" href="#apercu" aria-label="Voir l’aperçu du launcher">
+        <span class="art-logo" aria-hidden="true"><span>JD</span></span>
+        <span class="art-caption">Aperçu du launcher <b>↗</b></span>
+      </a>
+    </section>
+    <section id="fonctionnalites" class="section">
+      <p class="eyebrow">FONCTIONNALITÉS</p>
+      <h2>Tout ce qu’il faut, rien de trop</h2>
+      <p class="intro">Un launcher pensé pour aller vite : moins de réglages compliqués, plus de temps en jeu.</p>
+      <div class="feature-grid">
+        <article class="feature panel"><span class="feature-icon">▷</span><h3>Jouer en un clic</h3><p>Le bouton Jouer lance la session depuis le launcher.</p></article>
+        <article class="feature panel"><span class="feature-icon">☁</span><h3>Sauvegardes locales</h3><p>Importe et exporte tes fichiers de sauvegarde sur cet appareil.</p></article>
+        <article class="feature panel"><span class="feature-icon">≡</span><h3>Réglages rapides</h3><p>Profil console, résolution et options graphiques depuis les paramètres.</p></article>
+        <article class="feature panel"><span class="feature-icon">✓</span><h3>Vérification du PC</h3><p>Consulte les informations matérielles et les recommandations du launcher.</p></article>
+        <article class="feature panel"><span class="feature-icon">◇</span><h3>Composants vérifiés</h3><p>Installe les composants d’exécution adaptés à ta configuration.</p></article>
+        <article class="feature panel"><span class="feature-icon">›_</span><h3>Console en direct</h3><p>Retrouve les journaux de lancement et les informations de préparation.</p></article>
+      </div>
+    </section>
+    <section class="section steps" id="demarrer">
+      <p class="eyebrow">COMMENT ÇA MARCHE</p><h2>De zéro à en jeu en 3 étapes</h2>
+      <div class="step-grid">
+        <article><span class="number">1</span><h3>Prépare ton profil</h3><p>Crée un profil local pour organiser tes fichiers sur ce navigateur.</p><button class="secondary" data-profile="create">Créer un profil</button></article>
+        <article><span class="number">2</span><h3>Installe le launcher</h3><p>Télécharge le fichier Windows et sélectionne le dossier de ton jeu.</p><a class="secondary" href="#telecharger">Télécharger</a></article>
+        <article><span class="number">3</span><h3>Joue</h3><p>Installe les composants recommandés, puis lance ta session.</p><a class="secondary" href="#apercu">Voir comment</a></article>
+      </div>
+    </section>
+    <section id="sauvegardes" class="section split saves-section">
+      <div><p class="eyebrow">SAUVEGARDES LOCALES</p><h2>Garde une copie de ta progression</h2>
+        <p class="intro">Ajoute des fichiers à ton profil dans ce navigateur et récupère-les quand tu en as besoin.</p>
+        <ul class="checks"><li>Importer tes fichiers</li><li>Télécharger une copie</li><li>Gérer tes fichiers par profil local</li></ul>
+        <button class="primary" id="add-save">Ajouter une sauvegarde</button>
+        <input type="file" id="save-file" multiple hidden>
+      </div>
+      <div class="save-orbit"><div class="save-card panel">
+        <div class="save-head"><span class="feature-icon">☁</span><div><strong>Mes sauvegardes</strong><small id="save-status">Stockage sur cet appareil</small></div></div>
+        <div class="save-line"></div><div id="save-list"><p class="empty">Aucun fichier ajouté pour le moment.</p></div>
+      </div></div>
+    </section>
+    <section id="apercu" class="section panel split preview">
+      <div class="mock-window">
+        <div class="mock-title"><i></i><i></i><i></i><span>JACK'DANIELS · LAUNCHER</span></div>
+        <div class="mock-screen"><img src="assets/bottle.svg" alt=""><strong>JACK'DANIELS</strong><span>▶ &nbsp; Jouer</span></div>
+      </div>
+      <div><p class="eyebrow">APERÇU</p><h2>Une interface qui donne envie de lancer</h2>
+        <p class="intro">Retrouve les réglages, les composants et les outils du launcher dans une interface dédiée.</p>
+        <ul class="checks"><li>Profils graphiques</li><li>Composants d’exécution</li><li>Informations matérielles et journaux</li></ul>
+      </div>
+    </section>
+    <section id="telecharger" class="section download-section panel">
+      <p class="eyebrow">TÉLÉCHARGER</p><h2>JACK'DANIELS Launcher 2.0</h2>
+      <p>Pour Windows 10 et 11 en 64 bits. Les fichiers du jeu sont nécessaires séparément.</p>
+      <a class="primary" href="downloads/JACKDANIELS-Launcher.exe" download>↓ &nbsp; Télécharger le .exe</a>
+    </section>
+    <section id="faq" class="section faq">
+      <p class="eyebrow">FAQ</p><h2>Questions fréquentes</h2>
+      <details><summary>Où télécharger les composants ?</summary><p>Dans le launcher, ouvre Système → Composants d’exécution. Une connexion Internet est nécessaire pour les composants manquants.</p></details>
+      <details><summary>Les sauvegardes du site sont-elles synchronisées ?</summary><p>Les fichiers ajoutés sur ce site restent dans ce navigateur. Télécharge une copie avant d’effacer les données du navigateur ou de changer de PC.</p></details>
+      <details><summary>Le jeu est-il inclus ?</summary><p>Le téléchargement contient le launcher. Sélectionne ensuite ton installation du jeu.</p></details>
+    </section>
+  </main>
+  <footer>JACK'DANIELS Launcher 2.0 <a href="#accueil">Retour en haut ↑</a></footer>
+  <dialog id="profile-dialog">
+    <form id="profile-form">
+      <button type="button" class="close" id="close-dialog" aria-label="Fermer">×</button>
+      <p class="eyebrow">PROFIL LOCAL</p><h2 id="dialog-title">Créer un profil</h2>
+      <p>Ce profil organise les sauvegardes dans ce navigateur uniquement.</p>
+      <label id="name-label" for="profile-name">Pseudo</label>
+      <input id="profile-name" maxlength="32" autocomplete="nickname">
+      <div id="profile-options"></div>
+      <p class="error" id="profile-error" role="alert"></p>
+      <button class="primary" type="submit" id="profile-submit">Créer</button>
+    </form>
+  </dialog>
+  <button class="back-top" id="back-top" aria-label="Retour en haut">↑</button>
+</body>
+</html>

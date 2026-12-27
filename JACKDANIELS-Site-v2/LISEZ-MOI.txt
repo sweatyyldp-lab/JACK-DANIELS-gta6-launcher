@@ -1,0 +1,11 @@
+﻿JACK'DANIELS Launcher 2.0 — site
+
+Ouvrir index.html pour voir la page localement.
+Pour publier, héberger le contenu de ce dossier sur un hébergeur de sites statiques.
+Le fichier downloads/JACKDANIELS-Launcher.exe doit rester à cet emplacement.
+
+Le domaine jackdaniels.build n'est pas acheté ni relié au site.
+L'enregistrement et l'hébergement nécessitent un compte chez les fournisseurs choisis.
+
+Les profils et fichiers ajoutés sur le site restent dans le navigateur.
+La synchronisation en ligne et les comptes accessibles depuis plusieurs appareils nécessitent un service hébergé supplémentaire.
